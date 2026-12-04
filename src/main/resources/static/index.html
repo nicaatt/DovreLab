@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DövrəLab — Elektron Simulyator</title>
+  <meta name="description" content="Brauzerdə elektron dövrələr qurun, Arduino kodu yazın və real vaxtda test edin.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%234ade80'/><path d='M13 3 5 14h6l-1 7 8-11h-6z' fill='%230b1f14'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div>
+      <div class="brand-name">DövrəLab</div>
+      <div class="brand-sub">ELEKTRON SİMULYATOR</div>
+    </div>
+  </div>
+  <button id="btnRun" class="btn btn-run">
+    <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg>
+    <svg class="i-stop" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    <span class="lbl">Simulyasiyanı başlat</span>
+  </button>
+  <div id="simStatus" class="sim-status"><span class="dot"></span><span class="txt">dayanıb</span></div>
+  <input id="projectName" class="project-name" value="Adsız layihə" maxlength="120" title="Layihənin adı">
+  <div class="spacer"></div>
+  <button id="btnUndo" class="btn btn-icon" title="Geri al (Ctrl+Z)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="btnRedo" class="btn btn-icon" title="İrəli (Ctrl+Y)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <a href="business.html" class="btn" title="Biznes Model"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Biznes Model</span></a>
+  <button id="btnProjects" class="btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Layihələr</span></button>
+  <button id="btnSave" class="btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Yadda saxla</span></button>
+  <button id="btnShare" class="btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Linklə paylaş</span></button>
+  <button id="btnClear" class="btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg><span>Təmizlə</span></button>
+</header>
+
+<main class="layout">
+  <!-- SOL PANEL -->
+  <aside class="side side-left">
+    <div class="section-title">KOMPONENTLƏR</div>
+    <div class="search"><input id="compSearch" type="search" placeholder="Komponent axtar..."></div>
+    <div id="palette" class="palette"></div>
+    <div class="help">
+      <div class="help-title">Necə qoşmaq?</div>
+      <p>Bir pinə, sonra digərinə klikləyin. Kabeli silmək üçün üzərinə klikləyin və <kbd>Del</kbd> basın. Komponenti sürüşdürün, <kbd>R</kbd> ilə fırladın, <kbd>Del</kbd> ilə silin.</p>
+    </div>
+  </aside>
+
+  <!-- İŞ SAHƏSİ -->
+  <section id="stage" class="stage">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <g id="viewport">
+        <g id="layerBoards"></g>
+        <g id="layerComps"></g>
+        <g id="layerWires"></g>
+        <path id="tempWire" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" visibility="hidden" pointer-events="none"/>
+      </g>
+    </svg>
+    <div id="emptyHint" class="empty-hint">
+      <div class="eh-icon">⚡</div>
+      <div class="eh-title">İş sahəsi boşdur</div>
+      <div class="eh-sub">Soldan komponent sürükləyin və ya <b>Nümunə</b> tabından hazır layihə seçin.</div>
+    </div>
+    <div id="tip" class="tip"></div>
+    <div id="warnings" class="warnings"></div>
+    <div class="stage-tools">
+      <button id="btnMute" class="tool" title="Səs (buzzer)">🔊</button>
+      <button id="btnRotate" class="tool" title="Seçiləni fırlat (R)">⟳</button>
+      <span class="sep"></span>
+      <button id="btnZoomOut" class="tool" title="Uzaqlaşdır">−</button>
+      <span id="zoomLbl" class="zoom-lbl">100%</span>
+      <button id="btnZoomIn" class="tool" title="Yaxınlaşdır">+</button>
+      <button id="btnFit" class="tool" title="Hamısını göstər">⤢</button>
+    </div>
+  </section>
+
+  <!-- SAĞ PANEL -->
+  <aside class="side side-right">
+    <div id="inspector" class="inspector"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="code">Kod</button>
+      <button class="tab" data-tab="blocks">Bloklar</button>
+      <button class="tab" data-tab="graph">Qrafik</button>
+      <button class="tab" data-tab="examples">Nümunə</button>
+    </div>
+    <div class="panels">
+      <div class="panel active" data-panel="code">
+        <div id="codeEditor" class="code-editor"></div>
+        <div class="code-bar"><span id="codeInfo">Arduino C/C++ · setup() və loop()</span></div>
+      </div>
+      <div class="panel" data-panel="blocks">
+        <div class="blocks-note">Blokları sürükləyib <b>setup</b> / <b>loop</b> bölmələrinə atın. Kod tabı avtomatik yenilənir.</div>
+        <div id="blockEditor" class="block-editor"></div>
+      </div>
+      <div class="panel" data-panel="graph">
+        <label class="field-lbl">Ölçülən nöqtə</label>
+        <select id="graphProbe" class="input"></select>
+        <div class="graph-wrap"><canvas id="graphCanvas"></canvas></div>
+        <div class="graph-value"><span>Hazırkı dəyər</span><b id="graphValue">—</b></div>
+      </div>
+      <div class="panel" data-panel="examples">
+        <div id="examplesList" class="examples"></div>
+      </div>
+    </div>
+    <div class="serial">
+      <div class="serial-head"><span>Serial monitor</span><button id="btnSerialClear" class="link-btn">təmizlə</button></div>
+      <pre id="serialOut" class="serial-out"></pre>
+      <form id="serialForm" class="serial-in"><input id="serialInput" placeholder="Arduino-ya göndər..."><button type="submit">Göndər</button></form>
+    </div>
+  </aside>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="link-btn">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="toasts" class="toasts"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
