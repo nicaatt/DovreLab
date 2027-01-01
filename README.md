@@ -2,11 +2,11 @@
 
 # ⚡ SimuLab
 
-### Brauzerdə elektron dövrə simulyatoru
+### Electronic circuit simulator in the browser
 
-**Dövrəni qur, kodu yaz, nəticəni o an gör.**
+**Build the circuit, write the code, see the result instantly.**
 <br>
-Real detal almadan, heç nə quraşdırmadan, birbaşa brauzerdə.
+No hardware to buy, nothing to install — right in your browser.
 
 <br>
 
@@ -16,149 +16,150 @@ Real detal almadan, heç nə quraşdırmadan, birbaşa brauzerdə.
 ![H2](https://img.shields.io/badge/H2-Database-1E88E5?style=for-the-badge&logo=databricks&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Arduino-Uno-00878F?style=for-the-badge&logo=arduino&logoColor=white)
 
-[Xüsusiyyətlər](#-xüsusiyyətlər) •
-[Ekran görüntüləri](#-ekran-görüntüləri) •
-[Necə işə salmaq](#-necə-işə-salmaq) •
-[Necə işləyir](#-necə-işləyir) •
+[Features](#-features) •
+[Screenshots](#-screenshots) •
+[Website](https://dovrelab.vercel.app/)
+[Getting Started](#-getting-started) •
+[How It Works](#-how-it-works) •
 [API](#-rest-api) •
-[Yol xəritəsi](#-yol-xəritəsi) •
-[Biznes model](BUSINESS_MODEL.md)
+[Roadmap](#-roadmap) •
+[Business Model](BUSINESS_MODEL.md)
 
 </div>
 
 ---
 
-## 💡 Nə üçün SimuLab?
+## 💡 Why SimuLab?
 
-Elektronika öyrənməyin ən çətin tərəfi başlanğıcdır: Arduino, breadboard, rezistor və LED almaq lazımdır. Bir səhv qoşulma detalı yandıra bilər, nəticəni görmək üçün isə hər dəfə hər şeyi yenidən yığmaq lazımdır.
+The hardest part of learning electronics is getting started: you have to buy an Arduino, breadboard, resistors, and LEDs. One wrong connection can burn out a component, and testing a different setup means rewiring everything from scratch.
 
-**SimuLab bu maneəni aradan qaldırır.** Tələbə, müəllim və ya həvəskar komponentləri ekranda yerləşdirir, kabellərlə birləşdirir, Arduino kodu (və ya blok proqram) yazır və **▶ Başlat** düyməsinə basır. LED yanır, mühərrik fırlanır, voltmetr gərginliyi göstərir. Səhv olanda isə heç nə xarab olmur, sadəcə xəbərdarlıq çıxır.
+**SimuLab removes that barrier.** Students, teachers, or hobbyists place components on the screen, connect them with wires, write Arduino code (or a block-based program), and press **▶ Run**. LEDs light up, motors spin, and voltmeters display voltage. When something goes wrong, nothing breaks — a warning simply pops up.
 
 > [!TIP]
-> Rezistorsuz qoşulan LED simulyasiyada "yanır" və səbəbi izah olunur. Real həyatda baha başa gələn səhvi burada pulsuz öyrənirsiniz.
+> An LED wired without a resistor "burns out" in the simulation and explains why. Mistakes that are costly in real life are free to learn from here.
 
 ---
 
-## ✨ Xüsusiyyətlər
+## ✨ Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🧩 Vizual dövrə qurucusu
-- Komponentləri soldan **sürükləyib atın**
-- Pindən pinə klikləyərək **kabel çəkin**
-- Komponent ayaqları breadboard-a **özü oturur**
-- Zoom, sürüşdürmə, fırlatma, geri al / irəli
+### 🧩 Visual circuit builder
+- **Drag and drop** components from the left panel
+- **Draw wires** by clicking from pin to pin
+- Component leads **snap automatically** onto the breadboard
+- Zoom, pan, rotate, undo / redo
 
 </td>
 <td width="50%" valign="top">
 
-### 🔬 Həqiqi elektrik hesablaması
-- Gərginlik, cərəyan və güc **real fizika qanunları ilə**
-- Pinin üzərinə gələndə **canlı gərginlik**
-- Çox cərəyandan LED **yanır**, qısa qapanma xəbərdarlığı
-- PWM ilə LED parlaqlığı dəyişir
+### 🔬 Real electrical simulation
+- Voltage, current, and power calculated with **real physics laws**
+- **Live voltage** readout on pin hover
+- Overcurrent **burns out** LEDs, with short-circuit warnings
+- LED brightness changes with PWM
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 💻 Arduino kodu
-- Tanış Arduino C/C++ sintaksisi: `setup()` / `loop()`
+### 💻 Arduino code
+- Familiar Arduino C/C++ syntax: `setup()` / `loop()`
 - `digitalWrite`, `analogRead`, `analogWrite`, `delay`, `millis`, `tone`, `Serial`…
-- Rəngli kod redaktoru və **Serial monitor**
-- Kod brauzerdə işləyir, səhifə donmur
+- Syntax-highlighted code editor and **Serial monitor**
+- Runs directly in the browser without freezing the page
 
 </td>
 <td width="50%" valign="top">
 
-### 🧱 Blok proqramlaşdırma
-- Scratch üslubunda, **kod bilmədən** proqram
-- Bloklar avtomatik **Arduino koduna çevrilir**
-- Uşaqlar və yeni başlayanlar üçün ideal
-- Bloklardan koda keçid tədris üçün əlverişlidir
+### 🧱 Block programming
+- Scratch-style programming **with no coding required**
+- Blocks automatically **convert to Arduino code**
+- Ideal for kids and beginners
+- Smooth transition from blocks to code for teaching
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 📈 Canlı qrafik
-- İstənilən pin və ya komponent üçün
-- Gərginlik (V) və cərəyan (mA) qrafiki
-- Son 10 saniyəlik real vaxt tarixçəsi
+### 📈 Live graph
+- Available for any pin or component
+- Voltage (V) and current (mA) plotting
+- Real-time history of the last 10 seconds
 
 </td>
 <td width="50%" valign="top">
 
-### 💾 Saxla və paylaş
-- Layihələr serverdə saxlanılır
-- **Bir linklə** paylaşın: `?p=abc123`
-- Brauzerdə avtomatik ehtiyat nüsxə
+### 💾 Save & share
+- Projects are saved on the server
+- Share with **a single link**: `?p=abc123`
+- Automatic backup in the browser
 
 </td>
 </tr>
 </table>
 
-### 🔌 Komponent kitabxanası
+### 🔌 Component library
 
-| Kateqoriya | Komponentlər |
+| Category | Components |
 |:--|:--|
-| **Platalar** | Arduino Uno · Breadboard |
-| **Mənbələr** | Batareya (1.5 V – 12 V) |
-| **Passiv** | Rezistor (10 Ω – 1 MΩ) · Potensiometr |
-| **Giriş** | Düymə · Açar · İşıq sensoru (LDR) |
-| **Çıxış** | LED (5 rəng) · Buzzer · DC mühərrik |
-| **Ölçü** | Voltmetr |
+| **Boards** | Arduino Uno · Breadboard |
+| **Sources** | Battery (1.5 V – 12 V) |
+| **Passive** | Resistor (10 Ω – 1 MΩ) · Potentiometer |
+| **Input** | Push Button · Switch · Light Sensor (LDR) |
+| **Output** | LED (5 colors) · Buzzer · DC Motor |
+| **Measurement** | Voltmeter |
 
-### 📚 Hazır nümunələr
+### 📚 Built-in examples
 
-| Nümunə | Səviyyə | Nə öyrədir |
+| Example | Level | What it teaches |
 |:--|:--:|:--|
-| Yanıb-sönən LED | 🟢 Başlanğıc | `digitalWrite`, `delay` |
-| Düymə ilə LED | 🟢 Başlanğıc | `digitalRead`, pull-up rezistor |
-| Batareya + LED | 🟢 Başlanğıc | Om qanunu, kodsuz dövrə |
-| Açar ilə mühərrik | 🟢 Başlanğıc | Açıq və qapalı dövrə |
-| Potensiometr ilə parlaqlıq | 🟡 Orta | `analogRead`, PWM, `map()` |
-| Svetofor (breadboard) | 🟡 Orta | Breadboard, funksiyalar |
-| Gecə lampası | 🟡 Orta | Sensor, gərginlik bölücü |
-| Melodiya | 🟡 Orta | `tone()`, massivlər |
+| Blinking LED | 🟢 Beginner | `digitalWrite`, `delay` |
+| LED with Button | 🟢 Beginner | `digitalRead`, pull-up resistor |
+| Battery + LED | 🟢 Beginner | Ohm's law, codeless circuit |
+| Motor with Switch | 🟢 Beginner | Open and closed circuits |
+| Brightness with Potentiometer | 🟡 Intermediate | `analogRead`, PWM, `map()` |
+| Traffic Light (breadboard) | 🟡 Intermediate | Breadboard, functions |
+| Night Lamp | 🟡 Intermediate | Sensor, voltage divider |
+| Melody | 🟡 Intermediate | `tone()`, arrays |
 
 ---
 
-## 📸 Ekran görüntüləri
+## 📸 Screenshots
 
 <div align="center">
 
-**Arduino ilə yanıb-sönən LED, kod redaktoru və Serial monitor**
+**Blinking LED with Arduino, code editor, and Serial monitor**
 
-<img src="assets/blink-demo.png" alt="Yanıb-sönən LED nümunəsi" width="85%">
+<img src="assets/blink-demo.png" alt="Blinking LED example" width="85%">
 
 <br><br>
 
-**Breadboard üzərində svetofor və blok proqramlaşdırma**
+**Traffic light on a breadboard and block programming**
 
-<img src="assets/breadboard-blocks.png" alt="Breadboard və bloklar" width="85%">
+<img src="assets/breadboard-blocks.png" alt="Breadboard and blocks" width="85%">
 
 </div>
 
 ---
 
-## 🚀 Necə işə salmaq
+## 🚀 Getting Started
 
 > [!IMPORTANT]
-> Kompüterdə yalnız **Java 21** lazımdır. Maven ayrıca quraşdırmağa ehtiyac yoxdur, layihədə `mvnw` var.
+> You only need **Java 21** on your machine. There is no need to install Maven separately — the project includes `mvnw`.
 
-### Variant 1: IntelliJ IDEA
+### Option 1: IntelliJ IDEA
 
-1. `File → Open` ilə layihə qovluğunu açın
-2. `src/main/java/az/dovrelab/DovreLabApplication.java` faylını tapın
-3. Yaşıl **▶ Run** düyməsinə basın
-4. Brauzerdə açın: **http://localhost:8080**
+1. Open the project folder via `File → Open`
+2. Locate `src/main/java/az/dovrelab/DovreLabApplication.java`
+3. Click the green **▶ Run** button
+4. Open in your browser: **http://localhost:8080**
 
-### Variant 2: Terminal
+### Option 2: Terminal
 
 ```bash
 # Windows
@@ -168,7 +169,7 @@ mvnw.cmd spring-boot:run
 ./mvnw spring-boot:run
 ```
 
-### Variant 3: Hazır JAR
+### Option 3: Packaged JAR
 
 ```bash
 ./mvnw package
@@ -177,133 +178,133 @@ java -jar target/dovrelab-1.0.0.jar
 
 ---
 
-## ⌨️ Qısayollar
+## ⌨️ Shortcuts
 
-| Düymə | Əməliyyat |
+| Key | Action |
 |:--:|:--|
-| `Klik → Klik` | İki pini kabellə birləşdir |
-| `R` | Seçilmiş komponenti fırlat |
-| `Del` | Seçilmişi sil |
-| `Ctrl + Z` / `Ctrl + Y` | Geri al / İrəli |
-| `Ctrl + D` | Komponenti kopyala |
-| `Ctrl + S` | Layihəni yadda saxla |
-| `Esc` | Kabel çəkməni ləğv et |
-| Mouse təkəri | Zoom (simulyasiyada potensiometri fırladır) |
+| `Click → Click` | Connect two pins with a wire |
+| `R` | Rotate selected component |
+| `Del` | Delete selection |
+| `Ctrl + Z` / `Ctrl + Y` | Undo / Redo |
+| `Ctrl + D` | Duplicate component |
+| `Ctrl + S` | Save project |
+| `Esc` | Cancel wiring |
+| Mouse wheel | Zoom (turns potentiometer during simulation) |
 
 ---
 
-## 🧠 Necə işləyir
+## 🧠 How It Works
 
 ```mermaid
 flowchart LR
-    subgraph Browser["🌐 Brauzer"]
-        UI["İş sahəsi<br/>SVG"] --> NET["Netlist<br/>union-find"]
-        CODE["Arduino kodu<br/>və ya bloklar"] --> TR["Transpiler<br/>C++ → JS"]
-        TR --> RT["Arduino runtime<br/>pinlər, delay, Serial"]
-        NET --> SOLVER["Dövrə həlledicisi<br/>Nodal analiz"]
+    subgraph Browser["🌐 Browser"]
+        UI["Workspace<br/>SVG"] --> NET["Netlist<br/>union-find"]
+        CODE["Arduino code<br/>or blocks"] --> TR["Transpiler<br/>C++ → JS"]
+        TR --> RT["Arduino runtime<br/>pins, delay, Serial"]
+        NET --> SOLVER["Circuit solver<br/>Nodal analysis"]
         RT <--> SOLVER
-        SOLVER --> VIS["Vizual nəticə<br/>LED, motor, qrafik"]
+        SOLVER --> VIS["Visual output<br/>LED, motor, graph"]
     end
     subgraph Server["☕ Spring Boot"]
-        API["REST API"] --> DB[("H2<br/>verilənlər bazası")]
+        API["REST API"] --> DB[("H2<br/>database")]
     end
-    UI -- "Saxla / Paylaş" --> API
+    UI -- "Save / Share" --> API
 ```
 
-| Mərhələ | İzah |
+| Stage | Description |
 |:--|:--|
-| **1. Netlist** | Kabellər və breadboard-un daxili əlaqələri birləşdirilir, hansı pinlərin eyni nöqtədə olduğu müəyyən edilir |
-| **2. Həll** | Hər kadrda (~60 dəfə/san) *Modified Nodal Analysis* ilə bütün nöqtələrin gərginliyi hesablanır |
-| **3. Qeyri-xətti** | LED-lər diod modeli ilə iterativ hesablanır, PWM isə zaman dilimləri üzrə ortalanır |
-| **4. Kod** | Arduino kodu JavaScript-ə çevrilir, `delay()` real vaxtla işləyir və səhifə donmur |
+| **1. Netlist** | Wires and internal breadboard connections are merged to determine which pins share the same node |
+| **2. Solve** | Every frame (~60 times/sec), all node voltages are computed using *Modified Nodal Analysis* |
+| **3. Non-linear** | LEDs are solved iteratively with a diode model, while PWM is averaged over time slices |
+| **4. Code** | Arduino code is transpiled to JavaScript, with `delay()` running in real time so the page never freezes |
 
 ---
 
 ## 🔗 REST API
 
-| Metod | Endpoint | Təsvir |
+| Method | Endpoint | Description |
 |:--:|:--|:--|
-| `GET` | `/api/projects` | Son 50 layihənin siyahısı |
-| `GET` | `/api/projects/{id}` | Layihəni yüklə |
-| `POST` | `/api/projects` | Yeni layihə yarat `{ name, data }` |
-| `PUT` | `/api/projects/{id}` | Layihəni yenilə |
-| `DELETE` | `/api/projects/{id}` | Layihəni sil |
+| `GET` | `/api/projects` | List the latest 50 projects |
+| `GET` | `/api/projects/{id}` | Load a project |
+| `POST` | `/api/projects` | Create a new project `{ name, data }` |
+| `PUT` | `/api/projects/{id}` | Update a project |
+| `DELETE` | `/api/projects/{id}` | Delete a project |
 
 <details>
-<summary><b>H2 konsoluna giriş</b></summary>
+<summary><b>H2 Console Access</b></summary>
 
 <br>
 
-| Sahə | Dəyər |
+| Field | Value |
 |:--|:--|
 | URL | http://localhost:8080/h2-console |
 | JDBC URL | `jdbc:h2:file:./data/dovrelab` |
-| İstifadəçi | `sa` |
-| Şifrə | *(boş)* |
+| Username | `sa` |
+| Password | *(empty)* |
 
 </details>
 
 ---
 
-## 📁 Layihə strukturu
+## 📁 Project Structure
 
 ```
 📦 SimuLab
  ┣ 📂 src/main/java/az/dovrelab
- ┃ ┣ 📜 DovreLabApplication.java    → Spring Boot giriş nöqtəsi
+ ┃ ┣ 📜 DovreLabApplication.java    → Spring Boot entry point
  ┃ ┣ 📂 project                     → Entity, Repository, Service, Controller
- ┃ ┗ 📂 common                      → Xəta idarəetməsi
+ ┃ ┗ 📂 common                      → Error handling
  ┣ 📂 src/main/resources
  ┃ ┣ 📜 application.properties
  ┃ ┗ 📂 static
  ┃   ┣ 📜 index.html
  ┃   ┣ 📂 css/style.css
  ┃   ┗ 📂 js
- ┃     ┣ 📜 app.js          → İnterfeys və simulyasiya dövrü
- ┃     ┣ 📜 components.js   → Komponentlər: görünüş + elektrik modeli
- ┃     ┣ 📜 solver.js       → Dövrə həlledicisi
- ┃     ┣ 📜 arduino.js      → Arduino kodu → JS və runtime
- ┃     ┣ 📜 blocks.js       → Blok redaktoru
- ┃     ┣ 📜 editor.js       → Kod redaktoru
- ┃     ┣ 📜 graph.js        → Canlı qrafik
- ┃     ┗ 📜 examples.js     → Hazır nümunələr
+ ┃     ┣ 📜 app.js          → UI and simulation loop
+ ┃     ┣ 📜 components.js   → Components: visuals + electrical model
+ ┃     ┣ 📜 solver.js       → Circuit solver
+ ┃     ┣ 📜 arduino.js      → Arduino code → JS transpiler and runtime
+ ┃     ┣ 📜 blocks.js       → Block editor
+ ┃     ┣ 📜 editor.js       → Code editor
+ ┃     ┣ 📜 graph.js        → Live graph
+ ┃     ┗ 📜 examples.js     → Built-in examples
  ┗ 📜 pom.xml
 ```
 
 ---
 
-## 🗺️ Yol xəritəsi
+## 🗺️ Roadmap
 
-- [x] Vizual dövrə redaktoru və breadboard
-- [x] Real vaxt elektrik hesablaması
-- [x] Arduino kodu və Serial monitor
-- [x] Blok proqramlaşdırma
-- [x] Layihələri saxlama və linklə paylaşma
-- [ ] Yeni komponentlər: RGB LED, 7-seqment, servo, LCD 16×2, tranzistor, kondensator
-- [ ] İstifadəçi hesabları və şəxsi layihə kitabxanası
-- [ ] Müəllim paneli: tapşırıq vermək və yoxlamaq
-- [ ] Addım-addım interaktiv dərslər
-- [ ] İngilis və rus dili dəstəyi
+- [x] Visual circuit editor and breadboard
+- [x] Real-time electrical simulation
+- [x] Arduino code and Serial monitor
+- [x] Block programming
+- [x] Save projects and share via link
+- [ ] New components: RGB LED, 7-segment display, servo, 16×2 LCD, transistor, capacitor
+- [ ] User accounts and personal project library
+- [ ] Teacher dashboard: assign and review tasks
+- [ ] Step-by-step interactive lessons
+- [ ] English and Russian language support
 
 ---
 
-## 🤝 Töhfə vermək
+## 🤝 Contributing
 
-1. Repozitorini **fork** edin
-2. Yeni branch yaradın: `git checkout -b feature/yeni-komponent`
-3. Dəyişiklikləri commit edin: `git commit -m "Servo komponenti əlavə edildi"`
-4. Branch-ı push edin: `git push origin feature/yeni-komponent`
-5. **Pull Request** açın
+1. **Fork** the repository
+2. Create a new branch: `git checkout -b feature/new-component`
+3. Commit your changes: `git commit -m "Add servo component"`
+4. Push the branch: `git push origin feature/new-component`
+5. Open a **Pull Request**
 
 > [!NOTE]
-> Yeni komponent əlavə etmək üçün `components.js` faylında onun görünüşünü (`render`) və elektrik modelini (`stamp`) yazmaq kifayətdir.
+> To add a new component, simply implement its visual appearance (`render`) and electrical model (`stamp`) in `components.js`.
 
 ---
 
 <div align="center">
 
-**SimuLab**, elektronikanı hər kəs üçün əlçatan etmək məqsədilə hazırlanıb.
+**SimuLab** was built to make electronics accessible to everyone.
 
-⭐ Layihə xoşunuza gəldisə, ulduz verməyi unutmayın!
+⭐ If you like this project, don't forget to give it a star!
 
 </div>
