@@ -18,7 +18,7 @@ No hardware to buy, nothing to install — right in your browser.
 
 [Features](#-features) •
 [Screenshots](#-screenshots) •
-[Website](https://dovrelab.vercel.app/)
+[Website](https://dovrelab.vercel.app/) •
 [Getting Started](#-getting-started) •
 [How It Works](#-how-it-works) •
 [API](#-rest-api) •
